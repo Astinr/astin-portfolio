@@ -127,8 +127,16 @@ export default function AIChatbot() {
         },
 
         body: JSON.stringify({
-          message: question,
-        }),
+  message: question,
+
+  history: messages
+    .filter((message) => message.id !== "welcome")
+    .slice(-10)
+    .map((message) => ({
+      role: message.role,
+      content: message.content,
+    })),
+}),
 
         signal: controller.signal,
       });
@@ -157,7 +165,7 @@ export default function AIChatbot() {
           assistantMessage,
         ]);
       }
-    } catch {
+    } catch (error) {
       if (!controller.signal.aborted) {
         setMessages((previous) => [
           ...previous,
@@ -165,7 +173,9 @@ export default function AIChatbot() {
             id: crypto.randomUUID(),
             role: "assistant",
             content:
-              "Sorry, I couldn't process your question. Please try again.",
+                  error instanceof Error
+                    ? error.message
+                      : "Sorry, I couldn't process your question. Please try again.",
           },
         ]);
       }
@@ -607,8 +617,7 @@ export default function AIChatbot() {
 
                 <MessageCircle size={12} />
 
-                Powered by Astin&apos;s Portfolio Data
-
+                AI-Powered Portfolio Assistant
               </div>
 
             </div>
