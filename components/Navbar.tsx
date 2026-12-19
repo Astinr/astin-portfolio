@@ -22,6 +22,25 @@ const links = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
+  const handleMobileNavigation = (href: string) => {
+    setIsOpen(false);
+
+    setTimeout(() => {
+      const section = document.getElementById(
+        href.replace("#", "")
+      );
+
+      if (section) {
+        section.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+
+        window.history.replaceState(null, "", href);
+      }
+    }, 300);
+  };
+
   return (
     <motion.header
       initial={{ y: -100 }}
@@ -102,18 +121,24 @@ export default function Navbar() {
             className="lg:hidden bg-[#0b0b18]
             border-t border-white/10 overflow-hidden"
           >
-            <div className="flex flex-col gap-5 p-6">
+            <div className="flex flex-col gap-5 p-6
+max-h-[calc(100dvh-80px)] overflow-y-auto
+overscroll-contain">
 
               {links.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className="text-gray-300 hover:text-purple-400"
-                >
-                  {link.name}
-                </a>
-              ))}
+  <a
+    key={link.name}
+    href={link.href}
+    onClick={(event) => {
+      event.preventDefault();
+      handleMobileNavigation(link.href);
+    }}
+    className="text-gray-300 hover:text-purple-400
+    block py-1 touch-manipulation"
+  >
+    {link.name}
+  </a>
+))}
 
               <a
                 href={portfolio.github}
