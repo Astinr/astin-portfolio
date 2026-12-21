@@ -103,7 +103,7 @@ Email: ${form.email.trim()}`
       `mailto:${portfolio.email}?subject=${subject}&body=${body}`;
 
     setStatus(
-      "Your email draft is ready. Complete sending it in your email application."
+      "Send the draft in your email app. If it did not open, copy my email address above."
     );
   };
 
@@ -583,7 +583,7 @@ Email: ${form.email.trim()}`
 
                   <Send size={19} />
 
-                  Send Message
+                  Open Email Draft
 
                   <ArrowUpRight size={19} />
 

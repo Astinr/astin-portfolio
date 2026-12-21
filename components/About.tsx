@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import {
   User,
   Code2,
-  BrainCircuit,
+  BriefcaseBusiness,
   GraduationCap,
   MapPin,
   Terminal,
@@ -17,15 +17,13 @@ const stats = [
   {
     icon: Code2,
     value: `${portfolio.projects.length}`,
-    label: "Featured Projects",
+    label: "Projects",
     color: "text-purple-400",
   },
   {
-    icon: BrainCircuit,
-    value: `${new Set(
-      portfolio.skills.flatMap((skill) => skill.technologies)
-    ).size}`,
-    label: "Technologies",
+    icon: BriefcaseBusiness,
+    value: '6 months',
+    label: 'Internship at RDL Technologies',
     color: "text-cyan-400",
   },
   {
@@ -67,11 +65,6 @@ export default function About() {
               Code.
             </span>
           </h2>
-
-          <p className="text-gray-400 mt-4 max-w-2xl">
-            Developer by passion. Innovator by curiosity.
-            Always exploring what technology can achieve.
-          </p>
         </motion.div>
 
         {/* Bento Grid */}
@@ -254,13 +247,6 @@ export default function About() {
 
                   <p>]</p>
 
-                  <p className="mt-3">
-                    self.passion ={" "}
-                    <span className="text-green-400">
-                      &quot;Innovation&quot;
-                    </span>
-                  </p>
-
                   <p>
                     self.open_to_work ={" "}
                     <span className="text-purple-400">
@@ -269,31 +255,7 @@ export default function About() {
                   </p>
                 </div>
 
-                <p className="mt-4">
-                  <span className="text-purple-400">
-                    def
-                  </span>{" "}
-
-                  <span className="text-blue-400">
-                    future
-                  </span>
-                  (self):
-                </p>
-
-                <p className="pl-4">
-                  <span className="text-purple-400">
-                    return
-                  </span>{" "}
-
-                  <span className="text-green-400">
-                    &quot;Keep Building&quot;
-                  </span>
-                </p>
-              </div>
-
-              <p className="text-gray-500 mt-5">
-                # Always learning...
-              </p>
+                </div>
 
               <div className="flex items-center gap-2 mt-4">
                 <span className="text-green-400">
@@ -318,7 +280,7 @@ export default function About() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
                 whileHover={{ y: -6 }}
-                className="glass-card rounded-3xl p-7
+                className="lg:col-span-2 last:lg:col-span-1 glass-card rounded-3xl p-7
                 hover:border-purple-500/50 transition"
               >
                 <Icon
@@ -337,35 +299,7 @@ export default function About() {
             );
           })}
 
-          {/* Creative Quote Card */}
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            whileHover={{ y: -6 }}
-            className="lg:col-span-2 glass-card rounded-3xl
-            p-7 flex flex-col justify-center
-            bg-linear-to-br from-purple-500/10 to-cyan-500/5"
-          >
-            <Sparkles
-              size={28}
-              className="text-purple-400 mb-4"
-            />
-
-            <h3 className="text-xl md:text-2xl font-bold">
-              Turning curiosity into{" "}
-
-              <span className="gradient-text">
-                innovation.
-              </span>
-            </h3>
-
-            <p className="text-sm text-gray-400 mt-3">
-              Learn continuously. Build creatively.
-              Solve meaningful problems.
-            </p>
-          </motion.div>
         </div>
       </div>
     </section>

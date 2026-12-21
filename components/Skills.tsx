@@ -86,22 +86,17 @@ export default function Skills() {
             <Layers size={18} />
 
             <span className="text-sm tracking-widest">
-              02 / TECHNICAL SKILLS
+              04 / TECHNICAL SKILLS
             </span>
           </div>
 
           <h2 className="text-4xl md:text-6xl font-bold">
-            My Technical{" "}
+            Technical{" "}
 
             <span className="gradient-text">
-              Arsenal.
+              Skills
             </span>
           </h2>
-
-          <p className="text-gray-400 mt-4 max-w-2xl">
-            A collection of technologies, frameworks and tools
-            I use to build intelligent digital experiences.
-          </p>
         </motion.div>
 
         {/* Bento Grid */}

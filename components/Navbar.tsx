@@ -3,43 +3,20 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { FaGithub as Github } from "react-icons/fa";
 
 import { portfolio } from "@/data/portfolio";
 
 const links = [
   { name: "Home", href: "#home" },
   { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
-  { name: "Experience", href: "#experience" },
-  { name: "Education", href: "#education" },
   { name: "Projects", href: "#projects" },
-  { name: "Certificates", href: "#certifications" },
-  { name: "Resumes", href: "#resumes" },
-  { name: "Terminal", href: "#terminal" },
+  { name: "Experience", href: "#experience" },
+  { name: "Skills", href: "#skills" },
+  { name: "Resume", href: "#resumes" },
   { name: "Contact", href: "#contact" },
 ];
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-
-  const handleMobileNavigation = (href: string) => {
-    setIsOpen(false);
-
-    setTimeout(() => {
-      const section = document.getElementById(
-        href.replace("#", "")
-      );
-
-      if (section) {
-        section.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-
-        window.history.replaceState(null, "", href);
-      }
-    }, 300);
-  };
 
   return (
     <motion.header
@@ -58,7 +35,7 @@ export default function Navbar() {
         {/* Logo */}
 
         <a
-          href="#home"
+          href="#home" onClick={() => setIsOpen(false)}
           className="text-2xl font-bold gradient-text"
         >
           {portfolio.logo}
@@ -80,22 +57,6 @@ export default function Navbar() {
           ))}
         </div>
 
-        {/* GitHub Button */}
-
-        <a
-          href={portfolio.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hidden lg:flex items-center gap-2
-          px-5 py-2.5 rounded-xl
-          border border-purple-500/40
-          hover:bg-purple-500/10 transition"
-        >
-          <Github size={18} />
-
-          GitHub
-        </a>
-
         {/* Mobile Menu Button */}
 
         <button
@@ -103,7 +64,7 @@ export default function Navbar() {
           aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
-          className="lg:hidden text-white"
+          className="lg:hidden text-white p-3 -mr-3"
         >
           {isOpen ? <X /> : <Menu />}
         </button>
@@ -115,41 +76,32 @@ export default function Navbar() {
         {isOpen && (
           <motion.div
             id="mobile-menu"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, pointerEvents: "none" }}
+            transition={{ duration: 0.12 }}
             className="lg:hidden bg-[#0b0b18]
             border-t border-white/10 overflow-hidden"
           >
-            <div className="flex flex-col gap-5 p-6
-max-h-[calc(100dvh-80px)] overflow-y-auto
-overscroll-contain">
-
+            <div className="flex flex-col gap-2 p-6 max-h-[calc(100dvh-80px)] overflow-y-auto overscroll-contain">
               {links.map((link) => (
-  <a
-    key={link.name}
-    href={link.href}
-    onClick={(event) => {
-      event.preventDefault();
-      handleMobileNavigation(link.href);
-    }}
-    className="text-gray-300 hover:text-purple-400
-    block py-1 touch-manipulation"
-  >
-    {link.name}
-  </a>
-))}
-
-              <a
-                href={portfolio.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 text-gray-300"
-              >
-                <Github size={20} />
-
-                GitHub
-              </a>
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={(event) => {
+                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    const section = document.getElementById(link.href.slice(1));
+                    if (!section) return;
+                    event.preventDefault();
+                    setIsOpen(false);
+                    window.history.pushState(null, "", link.href);
+                    section.scrollIntoView({ behavior: "instant" });
+                  }}
+                  className="block py-3 text-gray-300 hover:text-purple-400 touch-manipulation"
+                >
+                  {link.name}
+                </a>
+              ))}
             </div>
           </motion.div>
         )}

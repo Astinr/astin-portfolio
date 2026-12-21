@@ -7,7 +7,6 @@ import {
   CalendarDays,
   MapPin,
   BookOpen,
-  Award,
 } from "lucide-react";
 
 import { portfolio } from "@/data/portfolio";
@@ -34,7 +33,7 @@ export default function Education() {
             <GraduationCap size={18} />
 
             <span className="text-sm tracking-widest">
-              04 / EDUCATION
+              05 / EDUCATION
             </span>
           </div>
 
@@ -42,13 +41,9 @@ export default function Education() {
             Academic{" "}
 
             <span className="gradient-text">
-              Journey.
+              Background
             </span>
           </h2>
-
-          <p className="text-gray-400 mt-4">
-            The foundation behind my technical knowledge.
-          </p>
         </motion.div>
 
         {/* Education Cards */}
@@ -123,56 +118,7 @@ export default function Education() {
                   </span>
                 </div>
 
-                <p className="text-gray-400 leading-relaxed mt-6">
-                  {item.description}
-                </p>
-
-                {/* Animated Academic Percentage */}
-
-                <div className="mt-7 p-5 rounded-2xl
-                bg-white/5 border border-white/10">
-
-                  <div className="flex items-center justify-between gap-3 mb-4">
-
-                    <div className="flex items-center gap-2 text-gray-400 text-sm">
-
-                      <Award
-                        size={20}
-                        className="text-green-400 shrink-0"
-                      />
-
-                      Academic Percentage
-                    </div>
-
-                    <span className="text-2xl font-bold text-green-400">
-                      {item.percentage}
-                    </span>
-                  </div>
-
-                  <div
-                    role="progressbar"
-                    aria-label={`${item.shortName} academic percentage`}
-                    aria-valuenow={parseFloat(item.percentage)}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    className="w-full h-2 rounded-full bg-white/10 overflow-hidden"
-                  >
-
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{
-                        width: item.percentage,
-                      }}
-                      viewport={{ once: true }}
-                      transition={{
-                        duration: 1.2,
-                        delay: 0.2,
-                      }}
-                      className="h-full rounded-full
-                      bg-linear-to-r from-purple-500 to-cyan-400"
-                    />
-                  </div>
-                </div>
+                <p className="mt-5 text-sm text-gray-300">Final grade: {item.percentage}</p>
               </div>
             </motion.article>
           ))}

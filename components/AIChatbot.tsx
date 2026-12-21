@@ -216,7 +216,7 @@ export default function AIChatbot() {
             initial={{ opacity: 0, scale: 0.5 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.5 }}
-            className="fixed bottom-6 right-6 z-[100]"
+            className="fixed bottom-[max(0.5rem,env(safe-area-inset-bottom))] right-2 sm:bottom-6 sm:right-6 z-[100]"
           >
             <div className="relative">
 
@@ -231,7 +231,7 @@ export default function AIChatbot() {
                 whileTap={{ scale: 0.9 }}
                 onClick={() => setIsOpen(true)}
                 aria-label="Open Astin AI assistant"
-                className="relative w-16 h-16
+                className="relative size-11 sm:size-16
                 rounded-full
                 bg-linear-to-br
                 from-purple-600 to-blue-600
@@ -241,12 +241,12 @@ export default function AIChatbot() {
                 cursor-pointer"
               >
                 <Bot
-                  size={30}
-                  className="text-white"
+                  size={30} className="size-6 sm:size-[30px] text-white"
+
                 />
 
                 <span className="absolute -top-1 -right-1
-                w-4 h-4 rounded-full bg-green-400
+                size-3 sm:size-4 rounded-full bg-green-400
                 border-2 border-[#050510]" />
               </motion.button>
             </div>
@@ -294,14 +294,14 @@ export default function AIChatbot() {
             {/* Header */}
 
             <div className="flex items-center
-            justify-between gap-3 p-5
+            justify-between gap-1 p-3 sm:gap-3 sm:p-5
             bg-linear-to-r
             from-purple-600/15 to-cyan-500/5
             border-b border-white/10">
 
               <div className="flex items-center gap-3">
 
-                <div className="relative w-12 h-12
+                <div className="relative max-sm:hidden w-12 h-12
                 rounded-2xl
                 bg-purple-500/15
                 border border-purple-500/20

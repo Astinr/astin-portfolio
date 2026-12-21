@@ -1,17 +1,12 @@
 "use client";
 
+import ProjectPreview from "./ProjectPreview";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FolderKanban,
   ArrowUpRight,
   ExternalLink,
-  BrainCircuit,
-  Code2,
-  Sparkles,
-  ChevronDown,
-  CheckCircle2,
-  Layers,
 } from "lucide-react";
 
 import { FaGithub as Github } from "react-icons/fa";
@@ -20,30 +15,6 @@ import { portfolio } from "@/data/portfolio";
 const categories = [
   "All",
   ...new Set(portfolio.projects.map((project) => project.category)),
-];
-
-const projectStyles = [
-  {
-    icon: BrainCircuit,
-    color: "text-purple-400",
-    background: "bg-purple-500/10",
-    gradient: "from-purple-600/20 to-blue-600/5",
-    border: "border-purple-500/20",
-  },
-  {
-    icon: Sparkles,
-    color: "text-cyan-400",
-    background: "bg-cyan-500/10",
-    gradient: "from-cyan-600/20 to-blue-600/5",
-    border: "border-cyan-500/20",
-  },
-  {
-    icon: Code2,
-    color: "text-pink-400",
-    background: "bg-pink-500/10",
-    gradient: "from-pink-600/20 to-purple-600/5",
-    border: "border-pink-500/20",
-  },
 ];
 
 export default function Projects() {
@@ -78,27 +49,22 @@ export default function Projects() {
             <FolderKanban size={18} />
 
             <span className="text-sm tracking-widest">
-              05 / FEATURED PROJECTS
+              02 / FEATURED PROJECTS
             </span>
           </div>
 
           <h2 className="text-4xl md:text-6xl font-bold">
-            Ideas Into{" "}
+            Featured{" "}
 
             <span className="gradient-text">
-              Reality.
+              Projects
             </span>
           </h2>
-
-          <p className="text-gray-400 mt-4 max-w-2xl">
-            Exploring the intersection of artificial intelligence,
-            software development and real-world problem solving.
-          </p>
         </motion.div>
 
         {/* Category Filters */}
 
-        <div className="flex flex-wrap gap-3 mb-10">
+        <div className="grid grid-cols-[auto_1fr] gap-2 mb-6 sm:flex sm:flex-wrap sm:gap-3 sm:mb-10">
 
           {categories.map((category) => (
             <motion.button
@@ -110,7 +76,7 @@ export default function Projects() {
                 setExpandedProject(null);
               }}
               aria-pressed={activeCategory === category}
-              className={`px-5 py-2.5 rounded-xl text-sm
+              className={`min-h-11 px-2 py-2 rounded-xl text-xs sm:min-h-0 sm:px-5 sm:py-2.5 sm:text-sm
               border transition-all cursor-pointer
               ${
                 activeCategory === category
@@ -132,264 +98,64 @@ export default function Projects() {
           <AnimatePresence mode="popLayout">
 
             {filteredProjects.map((project) => {
-              const originalIndex =
-                portfolio.projects.findIndex(
-                  (item) => item.id === project.id
-                );
-
-              const style =
-                projectStyles[
-                  originalIndex % projectStyles.length
-                ];
-
-              const Icon = style.icon;
-
-              const isExpanded =
-                expandedProject === project.id;
+              const wide = project.featured || filteredProjects.length === 1;
+              const open = expandedProject === project.id;
 
               return (
-                <motion.article
-                  layout
-                  key={project.id}
-                  initial={{ opacity: 0, y: 30, scale: 0.97 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.35 }}
-                  className={`glass-card rounded-3xl
-                  overflow-hidden group
-                  hover:border-purple-500/40 transition-colors
-                  ${
-                    project.featured &&
-                    activeCategory === "All"
-                      ? "md:col-span-2"
-                      : ""
-                  }`}
-                >
-
-                  {/* Project Visual */}
-
-                  <div
-                    className={`relative h-56 overflow-hidden
-                    bg-linear-to-br ${style.gradient}
-                    flex items-center justify-center`}
-                  >
-
-                    <div className="absolute inset-0 grid-background opacity-30" />
-
-                    <div className="absolute w-48 h-48
-                    rounded-full bg-purple-500/10 blur-3xl" />
-
-                    <div className="absolute top-5 left-5 z-10">
-
-                      <span
-                        className={`px-3 py-1.5 rounded-full
-                        text-xs border ${style.border}
-                        ${style.background} ${style.color}`}
-                      >
-                        {project.category}
-                      </span>
+                <motion.article key={project.id} layout
+                  initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }} transition={{ duration: 0.3 }}
+                  className={`glass-card rounded-3xl overflow-hidden hover:border-purple-500/40 ${wide ? "md:col-span-2 lg:grid lg:grid-cols-2" : ""}`}>
+                  <ProjectPreview id={project.id} />
+                  <div className="p-5 md:p-8 min-w-0">
+                    <div className="mb-4 flex flex-wrap items-center gap-3 text-xs">
+                      {project.featured && <span className="text-amber-300 uppercase tracking-widest">Flagship project</span>}
+                      <span className="text-purple-300">{project.category}</span>
+                      <span className="ml-auto text-gray-400">{project.year}</span>
                     </div>
-
-                    {project.featured && (
-                      <div className="absolute top-5 right-5
-                      flex items-center gap-2 px-3 py-1.5
-                      rounded-full bg-yellow-500/10
-                      border border-yellow-500/20
-                      text-yellow-300 text-xs">
-
-                        <Sparkles size={14} />
-
-                        Featured
-                      </div>
-                    )}
-
-                    <motion.div
-                      whileHover={{
-                        scale: 1.15,
-                        rotate: 5,
-                      }}
-                      className={`relative w-28 h-28 rounded-3xl
-                      border ${style.border}
-                      ${style.background}
-                      flex items-center justify-center
-                      backdrop-blur-xl`}
-                    >
-                      <Icon
-                        size={55}
-                        className={style.color}
-                      />
-                    </motion.div>
-
-                    <span className="absolute bottom-5 right-5
-                    text-gray-500 text-sm font-mono">
-
-                      {project.year}
-                    </span>
-                  </div>
-
-                  {/* Project Content */}
-
-                  <div className="p-7 md:p-8">
-
-                    <div className="flex items-start justify-between gap-4">
-
-                      <div>
-                        <h3 className="text-2xl font-bold
-                        group-hover:text-purple-300 transition">
-
-                          {project.title}
-                        </h3>
-
-                        <p className={`text-sm mt-2 ${style.color}`}>
-                          {project.subtitle}
-                        </p>
-                      </div>
-
-                      <ArrowUpRight
-                        size={24}
-                        className="text-gray-500 shrink-0
-                        group-hover:text-purple-400 transition"
-                      />
-                    </div>
-
-                    <p className="text-gray-400 leading-relaxed mt-5">
-                      {project.description}
-                    </p>
-
-                    {/* Technologies */}
-
-                    <div className="flex items-center gap-2 mt-7 mb-4">
-
-                      <Layers
-                        size={17}
-                        className="text-purple-400"
-                      />
-
-                      <span className="text-sm text-gray-400">
-                        Technology Stack
-                      </span>
-                    </div>
-
-                    <div className="flex flex-wrap gap-2">
-
-                      {project.technologies.map((technology) => (
-                        <motion.span
-                          key={technology}
-                          whileHover={{ scale: 1.07 }}
-                          className={`px-3 py-1.5 rounded-lg
-                          text-xs border ${style.border}
-                          ${style.background} ${style.color}`}
-                        >
-                          {technology}
-                        </motion.span>
+                    <h3 className="text-2xl font-bold">{project.title}</h3>
+                    <p className="text-sm text-cyan-200 mt-1">{project.subtitle}</p>
+                    <dl className="mt-5 space-y-4 text-sm leading-relaxed">
+                      {[
+                        ["Problem", project.problem],
+                        ["My contribution", project.contribution],
+                        ["How it works", project.scope],
+                      ].map(([label, value]) => (
+                        <div key={label}>
+                          <dt className="font-semibold">{label}</dt>
+                          <dd className="text-gray-300">{value}</dd>
+                        </div>
                       ))}
-                    </div>
-
-                    {/* Expandable Features */}
-
-                    <button
-                      onClick={() =>
-                        setExpandedProject(
-                          isExpanded ? null : project.id
-                        )
-                      }
-                      aria-expanded={isExpanded}
-                      className="flex items-center gap-2 mt-7
-                      text-sm text-purple-400 hover:text-purple-300
-                      cursor-pointer"
-                    >
-                      {isExpanded
-                        ? "Hide Project Details"
-                        : "Explore Project Details"}
-
-                      <motion.span
-                        animate={{
-                          rotate: isExpanded ? 180 : 0,
-                        }}
-                      >
-                        <ChevronDown size={17} />
-                      </motion.span>
-                    </button>
-
-                    <AnimatePresence initial={false}>
-
-                      {isExpanded && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{
-                            height: "auto",
-                            opacity: 1,
-                          }}
-                          exit={{ height: 0, opacity: 0 }}
-                          className="overflow-hidden"
-                        >
-                          <div className="pt-6 space-y-4">
-
-                            <h4 className="font-semibold">
-                              Key Features
-                            </h4>
-
-                            {project.features.map((feature) => (
-                              <div
-                                key={feature}
-                                className="flex items-start gap-3"
-                              >
-                                <CheckCircle2
-                                  size={18}
-                                  className="text-green-400 shrink-0 mt-1"
-                                />
-
-                                <p className="text-sm text-gray-400
-                                leading-relaxed">
-
-                                  {feature}
-                                </p>
-                              </div>
-                            ))}
-                          </div>
-                        </motion.div>
+                    </dl>
+                    <div className="flex flex-wrap items-center gap-4 mt-6 border-t border-white/10 pt-5 text-sm">
+                      {project.github && (
+                        <a href={project.github} target="_blank" rel="noopener noreferrer"
+                          className="flex items-center gap-2 px-4 py-2 rounded-xl border border-white/20 hover:border-purple-400">
+                          <Github size={18} /> GitHub repository
+                        </a>
                       )}
-                    </AnimatePresence>
-
-                    {/* Project Links */}
-
-                    {(project.github || project.demo) && (
-                      <div className="flex flex-wrap gap-3 mt-7
-                      pt-6 border-t border-white/10">
-
-                        {project.github && (
-                          <a
-                            href={project.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-2
-                            px-4 py-2.5 rounded-xl text-sm
-                            bg-white/5 border border-white/10
-                            hover:border-purple-500/50 transition"
-                          >
-                            <Github size={18} />
-
-                            Source Code
-                          </a>
+                      {project.demo && (
+                        <a href={project.demo} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+                          <ExternalLink size={17} /> Live demo
+                        </a>
+                      )}
+                      <button type="button" aria-expanded={open} onClick={() => setExpandedProject(open ? null : project.id)}
+                        className="cursor-pointer text-purple-300 hover:text-purple-200 py-2">
+                        {open ? "Hide details −" : "Technical details +"}
+                      </button>
+                    </div>
+                    {open && (
+                      <div className="mt-4 text-sm">
+                        {project.technologies.length > 0 && (
+                          <ul aria-label="Technology stack" className="flex flex-wrap gap-2 mb-4">
+                            {project.technologies.map(tech => (
+                              <li key={tech} className="rounded-lg px-3 py-1 bg-purple-500/10 text-purple-200">{tech}</li>
+                            ))}
+                          </ul>
                         )}
-
-                        {project.demo && (
-                          <a
-                            href={project.demo}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-2
-                            px-4 py-2.5 rounded-xl text-sm
-                            bg-purple-500/15
-                            border border-purple-500/30
-                            text-purple-300
-                            hover:bg-purple-500/25 transition"
-                          >
-                            <ExternalLink size={17} />
-
-                            Live Demo
-                          </a>
-                        )}
+                        <ul className="list-disc pl-5 space-y-2 marker:text-cyan-300 text-gray-300">
+                          {project.features.map(feature => <li key={feature}>{feature}</li>)}
+                        </ul>
                       </div>
                     )}
                   </div>

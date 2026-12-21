@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const url = "https://astin-portfolio.vercel.app/";
+const description = "Explore Astin Rodrigues’s AI and full-stack projects, including HealthMate AI, a course generator, and Python data analysis work at RDL Technologies.";
+const images = [{ url: "/share.png", width: 1200, height: 630, alt: "Astin Rodrigues | AI & Full Stack Developer" }];
+
 export const metadata: Metadata = {
+  metadataBase: new URL(url),
+  alternates: { canonical: url },
   title: {
     default: "Astin Rodrigues | AI & Full Stack Developer",
     template: "%s | Astin Rodrigues",
   },
 
-  description:
-    "Astin Rodrigues is an MCA graduate specializing in Artificial Intelligence, Generative AI, Full Stack Development, Python and Data Analytics. Explore projects, technical skills and professional experience.",
+  description,
 
   keywords: [
     "Astin Rodrigues",
@@ -22,7 +27,6 @@ export const metadata: Metadata = {
     "Agentic AI",
     "MCA Graduate",
     "Developer Portfolio",
-    "Bangalore",
   ],
 
   authors: [
@@ -41,10 +45,10 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
+    url, images,
     title: "Astin Rodrigues | AI & Full Stack Developer",
 
-    description:
-      "Explore my AI projects, technical skills, professional experience and innovative software solutions.",
+    description,
 
     siteName: "Astin Rodrigues Portfolio",
 
@@ -54,12 +58,12 @@ export const metadata: Metadata = {
   },
 
   twitter: {
+    images,
     card: "summary_large_image",
 
     title: "Astin Rodrigues | AI & Full Stack Developer",
 
-    description:
-      "AI, Generative AI, Full Stack Development and innovative technology solutions.",
+    description,
   },
 
   icons: {
@@ -75,6 +79,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Astin Rodrigues",
+          jobTitle: "AI & Full Stack Developer",
+          url,
+          sameAs: ["https://github.com/Astinr", "https://www.linkedin.com/in/astin-rodrigues"],
+        }) }} />
         {children}
       </body>
     </html>

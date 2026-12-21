@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 import {
@@ -52,40 +52,57 @@ const Background3D = dynamic(
   }
 );
 
+const heroRoles = [portfolio.title, ...portfolio.roles];
+
 export default function Hero() {
+  const hero = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
+  const [wide, setWide] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 80rem)");
+    const resize = () => setWide(media.matches);
+    resize();
+    media.addEventListener("change", resize);
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    if (hero.current) observer.observe(hero.current);
+    return () => {
+      observer.disconnect();
+      media.removeEventListener("change", resize);
+    };
+  }, []);
+
   const [roleIndex, setRoleIndex] = useState(0);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (reduceMotion) return;
+    if (reduceMotion || !inView) return;
 
     const interval = setInterval(() => {
       setRoleIndex(
         (previous) =>
-          (previous + 1) % portfolio.roles.length
+          (previous + 1) % heroRoles.length
       );
     }, 2500);
 
     return () => clearInterval(interval);
-  }, [reduceMotion]);
+  }, [reduceMotion, inView]);
 
   return (
     <section
-      id="home"
+      ref={hero} id="home"
       className="relative min-h-screen flex
       items-center justify-center px-6 pt-32 pb-24"
     >
       {/* Interactive 3D AI Visual */}
 
-<div
-  className="absolute right-0 top-1/2
-  -translate-y-1/2
-  w-[50%] h-[650px]
-  hidden lg:block z-0"
->
-  <Background3D />
-</div>
-      <div className="relative z-10 max-w-6xl mx-auto text-center">
+      {wide && inView && !reduceMotion && (
+        <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[24%] h-[420px]
+          pointer-events-none [mask-image:linear-gradient(to_right,transparent,black_35%)] opacity-70">
+          <Background3D />
+        </div>
+      )}
+      <div className="relative z-10 min-w-0 max-w-6xl mx-auto text-center">
 
         {/* Availability Badge */}
 
@@ -133,7 +150,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.8 }}
-          className="text-5xl sm:text-7xl lg:text-9xl
+          className="text-[clamp(2.25rem,12vw,3.5rem)] sm:text-7xl lg:text-[clamp(4rem,7.5vw,8rem)]
           font-black tracking-tight gradient-text"
         >
           {portfolio.name}
@@ -155,7 +172,7 @@ export default function Hero() {
               className="text-2xl md:text-4xl
               font-semibold text-white"
             >
-              {portfolio.roles[roleIndex]}
+              {heroRoles[roleIndex]}
 
               <span className="text-purple-500 animate-pulse">
                 _
@@ -170,7 +187,7 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.6 }}
-          className="max-w-2xl mx-auto text-gray-400
+          className="max-w-2xl mx-auto text-gray-200
           text-lg leading-relaxed"
         >
           {portfolio.description}

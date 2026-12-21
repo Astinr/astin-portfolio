@@ -13,7 +13,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+
 }
 
 body {
@@ -227,10 +227,8 @@ textarea:focus-visible {
 
 /* Mobile Optimization */
 
-@media (max-width: 640px) {
-  section {
-    scroll-margin-top: 80px;
-  }
+@media (max-width: 1023px) {
+  html { scroll-behavior: auto; }
 }
 
 /* Reduced Motion Accessibility */
@@ -247,4 +245,15 @@ textarea:focus-visible {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+@media (max-width: 639px) {
+  main > section[id] {
+    padding-inline: 1rem;
+    overflow-wrap: anywhere;
+  }
+  main > section[id]:not(#home) { padding-block: 3rem; }
+  .glass-card { min-width: 0; }
+  .glass-card:is(.p-7, .p-8) { padding: 1.125rem; }
+  input:not([type="range"]), textarea { font-size: 16px; }
+  footer { padding-bottom: 6rem; }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef } from "react";
 
 import { Canvas, useFrame } from "@react-three/fiber";
 
@@ -10,7 +10,7 @@ import {
   MeshDistortMaterial,
 } from "@react-three/drei";
 
-import { useReducedMotion } from "framer-motion";
+
 
 import * as THREE from "three";
 
@@ -317,7 +317,7 @@ function FloatingObjects() {
    COMPLETE 3D SCENE
 ======================================== */
 
-function Scene({ mobile }: { mobile: boolean }) {
+function Scene() {
   return (
     <>
       <ambientLight intensity={1.1} />
@@ -344,14 +344,14 @@ function Scene({ mobile }: { mobile: boolean }) {
 
       <OrbitalRings />
 
-      <Particles count={mobile ? 120 : 300} />
+      <Particles count={300} />
 
       <FloatingObjects />
 
       <Stars
         radius={50}
         depth={30}
-        count={mobile ? 200 : 700}
+        count={700}
         factor={2}
         saturation={0}
         fade
@@ -366,50 +366,6 @@ function Scene({ mobile }: { mobile: boolean }) {
 ======================================== */
 
 export default function Background3D() {
-  const [mounted, setMounted] = useState(false);
-  const [mobile, setMobile] = useState(false);
-
-  const reducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia(
-      "(max-width: 768px)"
-    );
-
-    const updateScreen = () => {
-      setMobile(mediaQuery.matches);
-    };
-
-    updateScreen();
-    setMounted(true);
-
-    mediaQuery.addEventListener("change", updateScreen);
-
-    return () => {
-      mediaQuery.removeEventListener(
-        "change",
-        updateScreen
-      );
-    };
-  }, []);
-
-  if (!mounted || reducedMotion) {
-    return (
-      <div
-        aria-hidden="true"
-        className="w-full h-full flex items-center justify-center"
-      >
-        <div
-          className="w-64 h-64 rounded-full
-          border border-purple-500/30
-          bg-linear-to-br from-purple-500/20
-          to-cyan-500/10
-          shadow-[0_0_100px_#7c3aed33]"
-        />
-      </div>
-    );
-  }
-
   return (
     <div
       aria-hidden="true"
@@ -417,20 +373,20 @@ export default function Background3D() {
     >
       <Canvas
         camera={{
-          position: [0, 0, mobile ? 9 : 8],
+          position: [0, 0, 8],
           fov: 45,
         }}
-        dpr={mobile ? 1 : [1, 1.5]}
+        dpr={[1, 1.25]}
         gl={{
           alpha: true,
-          antialias: !mobile,
-          powerPreference: "high-performance",
+          antialias: true,
+          powerPreference: "default",
         }}
         fallback={
           <div className="w-full h-full bg-purple-500/5 rounded-full" />
         }
       >
-        <Scene mobile={mobile} />
+        <Scene />
       </Canvas>
     </div>
   );

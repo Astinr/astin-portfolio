@@ -61,17 +61,12 @@ export default function Certifications() {
           </div>
 
           <h2 className="text-4xl md:text-6xl font-bold">
-            Continuous{" "}
+            Professional{" "}
 
             <span className="gradient-text">
-              Learning.
+              Certifications
             </span>
           </h2>
-
-          <p className="text-gray-400 mt-4 max-w-2xl">
-            Professional certifications reflecting my commitment
-            to expanding my technical knowledge.
-          </p>
         </motion.div>
 
         {/* Certification Cards */}
@@ -147,30 +142,19 @@ export default function Certifications() {
                     {certificate.date}
                   </div>
 
-                  <div className="mt-7 pt-5 border-t border-white/10">
-
-                    {certificate.credential ? (
+                  {certificate.credential && (
                       <a
                         href={certificate.credential}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center gap-2
-                        text-sm text-purple-400 hover:text-purple-300"
+                        mt-5 text-sm text-purple-400 hover:text-purple-300"
                       >
-                        View Credential
+                        Verify certificate
 
                         <ExternalLink size={16} />
                       </a>
-                    ) : (
-                      <span className="flex items-center gap-2
-                      text-sm text-green-400">
-
-                        <Award size={17} />
-
-                        Certification Completed
-                      </span>
                     )}
-                  </div>
                 </div>
               </motion.article>
             );

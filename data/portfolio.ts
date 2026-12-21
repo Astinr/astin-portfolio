@@ -15,10 +15,10 @@ export const portfolio = {
   ],
 
   description:
-    "MCA graduate building intelligent AI applications, scalable web solutions and data-driven systems using Python, JavaScript and modern technologies.",
+    "MCA graduate specializing in Generative AI, Python and full-stack development. I build AI agents, RAG-based applications and web platforms that solve real-world problems.",
 
   about:
-    "I am a Master of Computer Applications graduate with hands-on experience in Generative AI, Full Stack Development, Python and Data Analytics. I have developed AI-powered applications using LLMs, Retrieval-Augmented Generation (RAG), LangChain and LangGraph. During my internship at RDL Technologies, I worked on data analysis, visualization, dashboard development and business reporting. I enjoy solving real-world problems through technology and continuously exploring innovative solutions.",
+    "I build tools that help people find information and learn from it. In HealthMate AI, I used LangGraph to connect answers to PDF pages and web sources. At RDL Technologies, I worked with business data, turning raw records into dashboards and reports for team discussions.",
 
   location: "India",
 
@@ -182,15 +182,9 @@ export const portfolio = {
       type: "Internship",
 
       responsibilities: [
-        "Collected and cleaned business datasets for analysis and reporting.",
-
-        "Performed exploratory data analysis to identify trends, patterns and anomalies in structured business data.",
-
-        "Built dashboards and visualizations using Excel, Python, Power BI and Tableau.",
-
-        "Applied statistical analysis to interpret business data and support decision-making.",
-
-        "Performed data modeling, trend analysis and documented findings in reports for team discussions and business decisions.",
+        "Collected and cleaned business records, then used exploratory analysis to identify trends and unusual values.",
+        "Built dashboards in Power BI and Tableau and created charts with Python and Excel to show patterns in the data.",
+        "Summarized statistical findings and trends in reports for team discussions about business decisions.",
       ],
 
       technologies: [
@@ -219,6 +213,9 @@ export const portfolio = {
       year: "2026",
 
       featured: true,
+      problem: "Medical references are spread across long PDFs and web pages. Students need to trace an answer back to its source.",
+      contribution: "I connected LangGraph and FastAPI to Pinecone search, added a web search fallback, and surfaced PDF page numbers and web links alongside answers.",
+      scope: "Searches up to 5 PDF passages per query and filters out low-scoring matches.",
 
       description:
         "An agentic medical education chatbot that uses retrieval-augmented generation to retrieve relevant medical information from PDF documents and web sources, with source citations.",
@@ -253,7 +250,7 @@ export const portfolio = {
 
       image: "",
 
-      github: "",
+      github: "https://github.com/Astinr/Agentic-AI-Medical-Chatbot",
 
       demo: "",
     },
@@ -269,7 +266,10 @@ export const portfolio = {
 
       year: "2024",
 
-      featured: true,
+      featured: false,
+      problem: "Learners have to turn a broad topic into a realistic study plan and find relevant videos for each chapter.",
+      contribution: "I built the course setup flow, connected Gemini and Groq for chapter generation, and integrated YouTube resources with saved courses.",
+      scope: "Supports 3 difficulty levels, 3 duration options, and a custom chapter count.",
 
       description:
         "A full-stack AI application that generates personalized educational courses based on user-selected chapters and course duration, with AI-generated content and integrated learning resources.",
@@ -315,7 +315,10 @@ export const portfolio = {
 
       year: "May 2026",
 
-      featured: true,
+      featured: false,
+      problem: "Shoppers browsing a large catalog need suggestions that reflect their interests and past purchases.",
+      contribution: "I combined customer interests, ratings, purchases, and browsing activity to personalize suggestions and built an admin dashboard for managing products.",
+      scope: "Uses 4 types of customer activity and preferences.",
 
       description:
         "A web-based product recommendation application that analyzes customer interests, ratings, purchases and browsing activity to deliver personalized product suggestions.",

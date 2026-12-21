@@ -39,16 +39,12 @@ export default function Experience() {
           </div>
 
           <h2 className="text-4xl md:text-6xl font-bold">
-            Professional{" "}
+            Work{" "}
 
             <span className="gradient-text">
-              Journey.
+              Experience
             </span>
           </h2>
-
-          <p className="text-gray-400 mt-4">
-            Applying knowledge beyond the classroom.
-          </p>
         </motion.div>
 
         {/* Timeline */}
@@ -135,7 +131,7 @@ export default function Experience() {
                 <div className="mt-8 pt-7 border-t border-white/10">
 
                   <h4 className="font-semibold mb-6">
-                    What I Worked On
+                    Internship highlights
                   </h4>
 
                   <div className="space-y-4">

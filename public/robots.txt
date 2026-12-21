@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://astin-portfolio.vercel.app/sitemap.xml
